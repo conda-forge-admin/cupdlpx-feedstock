@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   version: "0.3.0"
-  build: 0
+  build: 1
 
 package:
   name: cupdlpx
@@ -59,7 +59,8 @@ build:
 
 requirements:
   build:
-    - cmake >=3.20
+    # CMake 4.5.0 fails to link the CUDA static library on Linux
+    - cmake >=3.20,<4.5
     - if: win
       then: ninja
       else: make
